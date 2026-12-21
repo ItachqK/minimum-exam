@@ -76,7 +76,7 @@ button:hover { border-color: var(--accent); color: var(--accent); }
 .font button { min-width: 44px; padding: 0 8px; }
 .status { padding: 8px 0 0; color: var(--dim); font-size: 12px; }
 .steps { padding: 6px 0 8px; }
-.step { margin-top: 26px; scroll-margin-top: 76px; }
+.step, .cancel-guide { margin-top: 26px; scroll-margin-top: 76px; }
 .step-head {
     display: flex; gap: 12px; align-items: baseline;
     padding-bottom: 8px; border-bottom: 1px solid var(--line);
@@ -94,6 +94,11 @@ button:hover { border-color: var(--accent); color: var(--accent); }
 }
 .note p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
 .note p:last-child, .note ul:last-child, .note pre:last-child { margin-bottom: 0; }
+.note h3 {
+    margin: 18px 0 8px; font-size: 15px; line-height: 1.3;
+    letter-spacing: -.01em; color: var(--ink); scroll-margin-top: 76px;
+}
+.note h3:first-child { margin-top: 0; }
 .note code, ul.checks code, .card code { color: var(--ink); font-family: var(--mono); font-size: 12.5px; }
 pre.plain {
     margin: 0 0 10px; padding: 12px; overflow-x: auto; border: 1px solid var(--line);
@@ -186,12 +191,13 @@ td code { color: var(--ink); font: 12px var(--mono); white-space: nowrap; }
 <header class="hero">
     <p class="kicker">09.02.07 · демоэкзамен</p>
     <h1>Минимум к экзамену</h1>
-    <p class="lead">Laravel 10 · PHP 8.1 · MySQL · AdminLTE 3. Сборка по шагам: иди сверху вниз — от домена и базы до коммитов. В каждом шаге нужные команды и файлы.</p>
+    <p class="lead">Laravel 10 · PHP 8.1 · MySQL · AdminLTE 3. Сборка по шагам: иди сверху вниз — от домена и базы до коммитов. В каждом шаге нужные команды и файлы. В конце — проверка и разбор: что делать, если в дампе есть отмена заявки.</p>
     <div class="meta">
         <span>10 шагов</span>
         <span>13 маршрутов</span>
         <span>4 контроллера</span>
         <span>6 видов</span>
+        <span>отмена: есть или нет</span>
         <span>25 файлов · 1372 строк</span>
         <span>файл работает офлайн</span>
     </div>
@@ -242,6 +248,110 @@ git add .
 git commit -m &quot;Виды, слайдер, документация&quot;</pre></div><details class="file" id="file-24" data-path="README.md"><summary><span class="file-name">README.md</span><span class="file-meta">56 стр.</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="file-body"><div class="file-actions"><button type="button" class="copy">Скопировать файл</button></div><pre class="code"><code><span class="line"># Проект «Минимум к экзамену»: Laravel 10 + AdminLTE + дамп</span><span class="line">&#8203;</span><span class="line">Учебный проект для демонстрационного экзамена 09.02.07, собранный строго по конспекту</span><span class="line">«Минимум к экзамену» (`docs\МИНИМУМ.md`): только обязательные файлы и самый короткий код.</span><span class="line">&#8203;</span><span class="line">## Стек</span><span class="line">&#8203;</span><span class="line">Laravel 10 · PHP 8.1 · MySQL 8 · AdminLTE 3. Сборка фронтенда не нужна, `vendor` уже внутри.</span><span class="line">&#8203;</span><span class="line">## Запуск</span><span class="line">&#8203;</span><span class="line">1. Скопировать папку на рабочий стол или в `C:\OSPanel\home\`.</span><span class="line">2. Создать базу `minimum_ready` (utf8mb4_unicode_ci) и импортировать в неё `database\minimum.sql`.</span><span class="line">3. Проверить `.env`: `DB_HOST=127.0.0.1`, `DB_DATABASE=minimum_ready`, `DB_USERNAME=root`, `DB_PASSWORD=`.</span><span class="line">   Если на вашем ПК MySQL слушает другой адрес (например, `127.0.1.30`) — поменять `DB_HOST`.</span><span class="line">4. Запустить (из папки проекта):</span><span class="line">&#8203;</span><span class="line">```powershell</span><span class="line">php artisan config:clear</span><span class="line">php artisan serve --port=8100</span><span class="line">```</span><span class="line">&#8203;</span><span class="line">Открыть `http://127.0.0.1:8100`. Подробнее — `КАК-ЗАПУСТИТЬ.md`.</span><span class="line">&#8203;</span><span class="line">## Доступы</span><span class="line">&#8203;</span><span class="line">| Роль | Логин | Пароль |</span><span class="line">|---|---|---|</span><span class="line">| Администратор | `Admin26` | `Demo20` |</span><span class="line">&#8203;</span><span class="line">Пользователь регистрируется сам на `/register`.</span><span class="line">&#8203;</span><span class="line">## Что проверить</span><span class="line">&#8203;</span><span class="line">1. Вход `Admin26` / `Demo20` → `/admin`: счётчики по статусам и последние заявки.</span><span class="line">2. «Все заявки»: фильтр по статусу, поиск по ФИО/логину, сортировка по № / дате / статусу.</span><span class="line">3. Регистрация нового пользователя → «Новая заявка» (курс, дата не в прошлом, оплата).</span><span class="line">4. Админ меняет статус только вперёд → у пользователя появляется форма отзыва.</span><span class="line">5. Отзыв сохраняется один раз; повторный отклоняется; чужая заявка — 403.</span><span class="line">&#8203;</span><span class="line">## Состав (минимальный набор)</span><span class="line">&#8203;</span><span class="line">- `routes/web.php` — 13 маршрутов; `app/Http/Kernel.php` — алиас `admin`.</span><span class="line">- `app/Http/Controllers/` — `AuthController`, `ApplicationController`, `AdminController`, `ReviewController`.</span><span class="line">- `resources/views/` — `layouts/app.blade.php`, `auth/login|register`, `applications/index|create`, `admin/dashboard|applications`.</span><span class="line">- `public/css/site.css` — короткий CSS (`.user-area` без сайдбара, акцент `#8a3b2f`).</span><span class="line">- `public/img/slides/slide-1..4.png` — слайды для кабинета.</span><span class="line">- `public/mockup/*.html` — макеты 390×844; `docs/ER.md` + `docs/er.svg` — ER-диаграмма.</span><span class="line">- `database/minimum.sql` — дамп базы (пользователь `Admin26`, 3 статуса, 3 курса).</span><span class="line">&#8203;</span><span class="line">## Шпаргалка на телефон</span><span class="line">&#8203;</span><span class="line">- Онлайн (GitHub Pages): https://itachqk.github.io/minimum-exam/ — открой в Safari и добавь на экран «Домой».</span><span class="line">- `docs/КОД-МИНИМУМ.md` — весь код на одной странице, удобно открыть в GitHub Mobile.</span><span class="line">- `docs/minimum-phone.html` — офлайн-версия с поиском, сворачиваемыми файлами и размерами шрифта; открывается в Safari.</span><span class="line">- Раздать по Wi-Fi с ПК: `php -S 0.0.0.0:8099 -t docs` → на телефоне открыть `http://&lt;IP-ПК&gt;:8099/minimum-phone.html`.</span><span class="line">&#8203;</span></code></pre></div></details><details class="file" id="file-25" data-path="docs/ER.md"><summary><span class="file-name">docs/ER.md</span><span class="file-meta">75 стр.</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="file-body"><div class="file-actions"><button type="button" class="copy">Скопировать файл</button></div><pre class="code"><code><span class="line"># ER-диаграмма</span><span class="line">&#8203;</span><span class="line">Схема зависит от дампа. Ниже — вариант «Учусь» (В5-2026). Для других вариантов</span><span class="line">имена таблиц и полей смотрите в `config/site.php`.</span><span class="line">&#8203;</span><span class="line">```mermaid</span><span class="line">erDiagram</span><span class="line">    USERS ||--o{ APPLICATIONS : &quot;id_user&quot;</span><span class="line">    COURSES ||--o{ APPLICATIONS : &quot;id_course&quot;</span><span class="line">    STATUSES ||--o{ APPLICATIONS : &quot;id_status&quot;</span><span class="line">    APPLICATIONS ||--o| REVIEWS : &quot;id_application&quot;</span><span class="line">&#8203;</span><span class="line">    USERS {</span><span class="line">        int id PK</span><span class="line">        varchar fullName</span><span class="line">        int phone</span><span class="line">        varchar e_mail</span><span class="line">        varchar login UK</span><span class="line">        varchar password</span><span class="line">        enum role</span><span class="line">    }</span><span class="line">&#8203;</span><span class="line">    COURSES {</span><span class="line">        int id PK</span><span class="line">        varchar nameCourse</span><span class="line">        varchar fotoCourse</span><span class="line">    }</span><span class="line">&#8203;</span><span class="line">    STATUSES {</span><span class="line">        int id PK</span><span class="line">        varchar nameStatus</span><span class="line">    }</span><span class="line">&#8203;</span><span class="line">    APPLICATIONS {</span><span class="line">        int id PK</span><span class="line">        int id_user FK</span><span class="line">        int id_course FK</span><span class="line">        date startDate</span><span class="line">        enum payMethod</span><span class="line">        int id_status FK</span><span class="line">    }</span><span class="line">&#8203;</span><span class="line">    REVIEWS {</span><span class="line">        int id</span><span class="line">        int id_application FK</span><span class="line">        varchar textReview</span><span class="line">        timestamp dateReview</span><span class="line">    }</span><span class="line">```</span><span class="line">&#8203;</span><span class="line">## Текстом</span><span class="line">&#8203;</span><span class="line">```</span><span class="line">users(id, fullName, phone, e_mail, login UNIQUE, password, role)</span><span class="line">courses(id, nameCourse, fotoCourse)</span><span class="line">statuses(id, nameStatus)</span><span class="line">applications(id, id_user → users.id, id_course → courses.id,</span><span class="line">             startDate, payMethod, id_status → statuses.id)</span><span class="line">reviews(id, id_application → applications.id, textReview, dateReview)</span><span class="line">```</span><span class="line">&#8203;</span><span class="line">## Связи</span><span class="line">&#8203;</span><span class="line">| Откуда | Куда | Правило |</span><span class="line">|---|---|---|</span><span class="line">| applications.id_user | users.id | один пользователь — много заявок |</span><span class="line">| applications.id_course | courses.id | один курс — много заявок |</span><span class="line">| applications.id_status | statuses.id | статус меняется только вперёд |</span><span class="line">| reviews.id_application | applications.id | одна заявка — один отзыв |</span><span class="line">&#8203;</span><span class="line">## Что доработано по сравнению с дампом</span><span class="line">&#8203;</span><span class="line">- `users.phone`: `INT` → `VARCHAR(20)` — номер не влезал;</span><span class="line">- `users.e_mail`: `VARCHAR(15)` → `VARCHAR(120)`;</span><span class="line">- `reviews.id`: добавлен первичный ключ и `AUTO_INCREMENT`.</span><span class="line">&#8203;</span></code></pre></div></details></div></section>
 </section>
 
+<section class="cancel-guide" id="cancel-guide"><header class="step-head"><span class="step-num">Отмена</span><h2>Если в варианте есть отмена заявки</h2></header><div class="step-body"><div class="note"><p>Сначала посмотри статусы в своём дампе:</p><pre class="plain">SELECT * FROM statuses ORDER BY id;</pre><p>Дальше два варианта — выбери свой. Проверка тренажёра в обоих случаях ищет <code>nextStatus</code> в модели и в <code>AdminController</code>, поэтому этот метод остаётся на месте.</p><h3>Вариант А — статуса отмены нет</h3><p>Так в <code>v5-2026</code>: <code>1 Новая → 2 Идёт обучение → 3 Обучение завершено</code>. Всё уже написано в шагах 7–9:</p><ul class="checks"><li><code>Application::nextStatus()</code> возвращает только следующий статус по id, у последнего — <code>null</code>.</li><li><code>AdminController::updateStatus()</code> сверяет присланный <code>status</code> с <code>nextStatus()</code> и отклоняет всё остальное.</li><li>В <code>admin/applications.blade.php</code> одна кнопка «→ следующий статус», у последнего — «Финальный статус».</li><li>Отменить заявку нельзя: кнопки нет, а подмена <code>status</code> в запросе даёт ошибку «Статус меняется только вперёд.».</li></ul><h3>Вариант Б — статус отмены есть</h3><p>Например, в дампе есть строка «Отменена» или «Отклонена» (id смотри в <code>statuses</code>). Тогда «вперёд» — по этапам, а отмена — отдельная кнопка, пока заявка не финальная.</p><p>1. <code>config/site.php</code> — в пресет варианта, в <code>status</code>, добавь id статуса отмены:</p><pre class="plain">&#039;status&#039; =&gt; [&#039;table&#039; =&gt; &#039;statuses&#039;, &#039;key&#039; =&gt; &#039;id&#039;, &#039;title&#039; =&gt; &#039;nameStatus&#039;, &#039;cancel&#039; =&gt; 4],</pre><p>Если отмены в дампе нет — ключ <code>cancel</code> не добавляй.</p><p>2. <code>app/Models/Application.php</code> — замени <code>nextStatus()</code> и добавь методы отмены:</p><pre class="plain">/** Статусы по порядку id, кроме статуса отмены: по ним идёт движение вперёд. */
+private function flowIds(): array
+{
+    $key = config(&#039;site.status.key&#039;, &#039;id&#039;);
+    $cancelId = $this-&gt;cancelStatus()?-&gt;getKey();
+
+    return Status::orderBy($key)-&gt;pluck($key)
+        -&gt;map(fn ($id) =&gt; (string) $id)
+        -&gt;reject(fn ($id) =&gt; $cancelId !== null &amp;&amp; $id === (string) $cancelId)
+        -&gt;values()
+        -&gt;all();
+}
+
+/** Следующий статус по порядку id — переход только вперёд. */
+public function nextStatus(): ?Status
+{
+    $ids = $this-&gt;flowIds();
+    $current = (string) $this-&gt;{config(&#039;site.application.status_fk&#039;)};
+    $index = array_search($current, $ids, true);
+
+    return $index === false || ! isset($ids[$index + 1])
+        ? null
+        : Status::find($ids[$index + 1]);
+}
+
+/** Статус отмены из config(&#039;site.status.cancel&#039;) или null, если отмены нет. */
+public function cancelStatus(): ?Status
+{
+    $id = config(&#039;site.status.cancel&#039;);
+
+    return $id === null ? null : Status::find($id);
+}
+
+public function isCancelled(): bool
+{
+    $cancel = $this-&gt;cancelStatus();
+
+    return $cancel !== null
+        &amp;&amp; (string) $this-&gt;{config(&#039;site.application.status_fk&#039;)} === (string) $cancel-&gt;getKey();
+}
+
+/** Отменять можно, пока заявка не финальная и ещё не отменена. */
+public function canCancel(): bool
+{
+    return $this-&gt;cancelStatus() !== null &amp;&amp; $this-&gt;nextStatus() !== null;
+}</pre><p>В <code>canReview()</code> добавь <code>! $this-&gt;isCancelled()</code> — у отменённой заявки отзыва быть не должно:</p><pre class="plain">return (string) $this-&gt;{$statusColumn} !== (string) $first-&gt;getKey()
+    &amp;&amp; ! $this-&gt;isCancelled()
+    &amp;&amp; ! $this-&gt;hasReview();</pre><p>3. <code>AdminController::updateStatus()</code> — принимать следующий статус или отмену:</p><pre class="plain">public function updateStatus(Request $request, Application $application)
+{
+    $request-&gt;validate([&#039;status&#039; =&gt; [&#039;required&#039;, &#039;integer&#039;]]);
+
+    $allowed = [];
+
+    if ($next = $application-&gt;nextStatus()) {
+        $allowed[(int) $next-&gt;getKey()] = $next;
+    }
+
+    if ($application-&gt;canCancel()) {
+        $cancel = $application-&gt;cancelStatus();
+        $allowed[(int) $cancel-&gt;getKey()] = $cancel;
+    }
+
+    $target = $allowed[$request-&gt;integer(&#039;status&#039;)] ?? null;
+
+    if ($target === null) {
+        return back()-&gt;withErrors([&#039;status&#039; =&gt; &#039;Статус меняется только вперёд или отменяется.&#039;]);
+    }
+
+    $application-&gt;{config(&#039;site.application.status_fk&#039;)} = $target-&gt;getKey();
+    $application-&gt;save();
+
+    return back()-&gt;with(&#039;success&#039;, &#039;Статус обновлён.&#039;);
+}</pre><p>4. <code>resources/views/admin/applications.blade.php</code> — две кнопки. Сначала в строке с <code>@foreach</code> замени <code>@php($next = $item-&gt;nextStatus())</code> на:</p><pre class="plain">@php
+  $next = $item-&gt;nextStatus();
+  $cancel = $item-&gt;canCancel() ? $item-&gt;cancelStatus() : null;
+@endphp</pre><p>Затем ячейку «Действие»:</p><pre class="plain">&lt;td&gt;
+  @if ($next || $cancel)
+    &lt;div class=&quot;d-flex flex-wrap align-items-center&quot; style=&quot;gap: 6px&quot;&gt;
+      @if ($next)
+        &lt;form method=&quot;POST&quot; action=&quot;{{ route(&#039;admin.status&#039;, $item) }}&quot; class=&quot;form-inline&quot;&gt;
+          @csrf
+          @method(&#039;PATCH&#039;)
+          &lt;input type=&quot;hidden&quot; name=&quot;status&quot; value=&quot;{{ $next-&gt;getKey() }}&quot;&gt;
+          &lt;button class=&quot;btn btn-sm btn-success&quot;&gt;→ {{ $next-&gt;title() }}&lt;/button&gt;
+        &lt;/form&gt;
+      @endif
+      @if ($cancel)
+        &lt;form method=&quot;POST&quot; action=&quot;{{ route(&#039;admin.status&#039;, $item) }}&quot; class=&quot;form-inline&quot;&gt;
+          @csrf
+          @method(&#039;PATCH&#039;)
+          &lt;input type=&quot;hidden&quot; name=&quot;status&quot; value=&quot;{{ $cancel-&gt;getKey() }}&quot;&gt;
+          &lt;button class=&quot;btn btn-sm btn-danger&quot;&gt;Отменить&lt;/button&gt;
+        &lt;/form&gt;
+      @endif
+    &lt;/div&gt;
+  @else
+    &lt;span class=&quot;text-muted&quot;&gt;{{ $item-&gt;isCancelled() ? &#039;Отменена&#039; : &#039;Финальный статус&#039; }}&lt;/span&gt;
+  @endif
+&lt;/td&gt;</pre><p>5. <code>resources/views/applications/index.blade.php</code> — в кабинете, чтобы у отменённой не висело «После смены статуса»:</p><pre class="plain">@elseif ($item-&gt;isCancelled())
+  &lt;span class=&quot;text-muted&quot;&gt;Заявка отменена&lt;/span&gt;
+@else
+  &lt;span class=&quot;text-muted&quot;&gt;После смены статуса&lt;/span&gt;
+@endif</pre><p>Счётчики на дашборде и фильтр по статусу менять не нужно — там цикл по всем статусам, «Отменена» появится сама.</p><h3>Если правило отмены другое</h3><ul class="checks"><li>Отменять можно только «Новую» — в <code>canCancel()</code> сравни текущий статус с первым из <code>flowIds()</code> вместо <code>nextStatus() !== null</code>.</li><li>Отменять можно даже финальную — в <code>canCancel()</code> оставь только проверку «статус отмены есть и заявка ещё не отменена».</li><li>Отменяет сам пользователь — тот же набор методов, но новый маршрут <code>POST /applications/{application}/cancel</code> в группе <code>auth</code>, метод в <code>ApplicationController</code> с проверкой владельца (<code>id_user === auth()-&gt;id()</code>, иначе 403) и кнопка в кабинете.</li></ul><h3>Что проверить руками</h3><ul class="checks"><li>Из «Новой» и «Идёт обучение» есть зелёная кнопка и «Отменить»; после отмены кнопок нет и отзыв не появляется.</li><li>Из «Обучение завершено» отмены нет.</li><li>Подмена <code>status</code> в запросе на чужой id даёт ошибку, статус не меняется.</li></ul></div></div></section>
+
 <section class="check" id="check">
     <div class="card">
         <h2>Проверка: 13 маршрутов</h2>
@@ -255,7 +365,7 @@ git commit -m &quot;Виды, слайдер, документация&quot;</pr
 
     <div class="card">
         <h2>Что ломает чаще всего</h2>
-        <ul class="checks"><li><code>@csrf</code> в каждой POST-форме; для PATCH — <code>@method(&#039;PATCH&#039;)</code>.</li><li>Дата заявки: <code>after_or_equal:today</code> и понятное сообщение об ошибке.</li><li>Статус только вперёд: сверять присланный id с <code>nextStatus()</code>.</li><li>Отзыв: <code>canReview()</code> + <code>abort(403)</code> для чужой заявки.</li><li>Алиас <code>admin</code> — в <code>app/Http/Kernel.php</code>, не в <code>bootstrap/app.php</code>.</li><li>У пользователя нет сайдбара: класс <code>user-area</code> и <code>margin-left: 0</code>.</li><li>Пароль хешируется через <code>protected $casts = [&#039;password&#039; =&gt; &#039;hashed&#039;]</code>.</li><li><code>vendor</code> и <code>.env</code> не коммитить: они уже в <code>.gitignore</code>.</li></ul>
+        <ul class="checks"><li><code>@csrf</code> в каждой POST-форме; для PATCH — <code>@method(&#039;PATCH&#039;)</code>.</li><li>Дата заявки: <code>after_or_equal:today</code> и понятное сообщение об ошибке.</li><li>Статус только вперёд: сверять присланный id с <code>nextStatus()</code>.</li><li>Отзыв: <code>canReview()</code> + <code>abort(403)</code> для чужой заявки.</li><li>Алиас <code>admin</code> — в <code>app/Http/Kernel.php</code>, не в <code>bootstrap/app.php</code>.</li><li>У пользователя нет сайдбара: класс <code>user-area</code> и <code>margin-left: 0</code>.</li><li>Пароль хешируется через <code>protected $casts = [&#039;password&#039; =&gt; &#039;hashed&#039;]</code>.</li><li><code>vendor</code> и <code>.env</code> не коммитить: они уже в <code>.gitignore</code>.</li><li>Если в дампе есть статус отмены: исключи его из <code>nextStatus()</code> и разреши отдельной кнопкой — иначе отмена либо не появится, либо её отклонит проверка.</li></ul>
     </div>
 
     <div class="card">
@@ -272,7 +382,7 @@ git commit -m &quot;Виды, слайдер, документация&quot;</pr
 </main>
 
 <footer class="footer">
-    <p>Обновлено 22.12.2026 01:34. GitHub Pages открывается с интернетом; этот же файл (<code>docs/minimum-phone.html</code>) можно открыть в Safari и без интернета.</p>
+    <p>Обновлено 22.12.2026 01:49. GitHub Pages открывается с интернетом; этот же файл (<code>docs/minimum-phone.html</code>) можно открыть в Safari и без интернета.</p>
     <p>GitHub: <a href="https://github.com/ItachqK/minimum-exam">ItachqK/minimum-exam</a>. На экзамене телефон — только если это разрешено правилами.</p>
 </footer>
 </div>
@@ -284,6 +394,7 @@ git commit -m &quot;Виды, слайдер, документация&quot;</pr
     const steps = [...document.querySelectorAll('section.step')];
     const files = [...document.querySelectorAll('details.file')];
     const check = document.getElementById('check');
+    const guide = document.getElementById('cancel-guide');
     const root = document.documentElement;
     const totalFiles = files.length;
     const totalSteps = steps.length;
@@ -314,6 +425,7 @@ git commit -m &quot;Виды, слайдер, документация&quot;</pr
         });
 
         check.hidden = needle !== '';
+        guide.hidden = needle !== '';
 
         status.textContent = needle === ''
             ? 'Шагов: ' + totalSteps + ' · файлов: ' + totalFiles
