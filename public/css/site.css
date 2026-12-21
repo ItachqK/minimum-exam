@@ -1,0 +1,17 @@
+/* Минимальный набор стилей: пользователь без сайдбара, акцент, телефон. */
+body.user-area .content-wrapper,
+body.user-area .main-footer { margin-left: 0 !important; }
+body.user-area .main-header { border-bottom: 2px solid #8a3b2f; }
+body.user-area .btn-primary { background-color: #8a3b2f; border-color: #8a3b2f; }
+body.user-area .btn-primary:hover { background-color: #6f2e24; border-color: #6f2e24; }
+body.user-area .nav-link.active { color: #8a3b2f; font-weight: 600; }
+
+.cabinet-slide { max-height: 360px; object-fit: cover; }
+
+@media (max-width: 768px) {
+  .btn, .form-control { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
