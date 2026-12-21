@@ -50,6 +50,7 @@ php artisan serve --port=8100
 
 ## Шпаргалка на телефон
 
+- Онлайн (GitHub Pages): https://itachqk.github.io/minimum-exam/ — открой в Safari и добавь на экран «Домой».
 - `docs/КОД-МИНИМУМ.md` — весь код на одной странице, удобно открыть в GitHub Mobile.
 - `docs/minimum-phone.html` — офлайн-версия с поиском, сворачиваемыми файлами и размерами шрифта; открывается в Safari.
 - Раздать по Wi-Fi с ПК: `php -S 0.0.0.0:8099 -t docs` → на телефоне открыть `http://<IP-ПК>:8099/minimum-phone.html`.
