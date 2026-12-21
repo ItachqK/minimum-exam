@@ -47,3 +47,9 @@ php artisan serve --port=8100
 - `public/img/slides/slide-1..4.png` — слайды для кабинета.
 - `public/mockup/*.html` — макеты 390×844; `docs/ER.md` + `docs/er.svg` — ER-диаграмма.
 - `database/minimum.sql` — дамп базы (пользователь `Admin26`, 3 статуса, 3 курса).
+
+## Шпаргалка на телефон
+
+- `docs/КОД-МИНИМУМ.md` — весь код на одной странице, удобно открыть в GitHub Mobile.
+- `docs/minimum-phone.html` — офлайн-версия с поиском, сворачиваемыми файлами и размерами шрифта; открывается в Safari.
+- Раздать по Wi-Fi с ПК: `php -S 0.0.0.0:8099 -t docs` → на телефоне открыть `http://<IP-ПК>:8099/minimum-phone.html`.
